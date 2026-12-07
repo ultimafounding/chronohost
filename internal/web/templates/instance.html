@@ -15,6 +15,7 @@
     <button class="btn" data-tip="Asks the server to shut down cleanly and save the world." x-show="status==='running'" @click="act('stop')">Stop</button>
     <button class="btn" data-tip="Stops and immediately starts the server again." x-show="status==='running'" @click="act('restart')">Restart</button>
     <button class="btn danger" data-tip="Force-kills the process. Unsaved changes may be lost." x-show="status!=='stopped'" @click="CH.confirm('Force kill the server? Unsaved changes may be lost.', () => act('kill'))">Kill</button>
+    <a class="btn danger" data-tip="Delete this world and all associated data." href="/api/instances/{{$in.ID}}?confirm=true">Delete</a>
     <a class="btn" data-tip="Opens snapshots and one-click restore for this world." href="/backups?instance={{$in.ID}}">Backups</a>
   </div>
 </div>
