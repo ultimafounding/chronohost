@@ -9,7 +9,10 @@
         <td class="mono">{{$rel.Filename}}</td>
         <td class="mono">{{$rel.Size}}</td>
         <td><span class="badge idle">{{$rel.Channel}}</span></td>
-        <td><button class="btn small primary" data-tip="Downloads from the official feed, verifies the published MD5 and extracts into /data/binaries." data-action data-url="/api/versions/download" data-body='{"version":"{{$rel.Version}}","channel":"{{$rel.Channel}}"}' data-success="Downloading {{$rel.Version}}" data-reload="true">Download</button></td>
+        <td>
+        <button class="btn small primary" data-tip="Downloads from the official feed, verifies the published MD5 and extracts into /data/binaries." data-action data-url="/api/versions/download" data-body='{"version":"{{$rel.Version}}","channel":"{{$rel.Channel}}"}' data-success="Downloading {{$rel.Version}}" data-reload="true">Download</button>
+        <button class="btn small danger" data-tip="Remove this cached server binary from /data/binaries/" data-action data-url="/api/versions/{{$rel.Version}}" data-confirm="Are you sure you want to delete this version?" data-success="Deleted" data-reload="true">Delete</button>
+</td>
       </tr>
       {{end}}
     </tbody>
