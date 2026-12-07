@@ -38,9 +38,10 @@
   {{else}}<p class="muted">No builds downloaded yet. Pick a version below to cache it.</p>{{end}}
 </div>
 
-<div class="grid cols-2">
+<div class="grid cols-3">
   <div class="card"><h2>Stable releases</h2>{{if .Stable}}{{template "versionTable" .Stable}}{{else}}<p class="muted">Feed unavailable.</p>{{end}}</div>
-  <div class="card"><h2>Unstable / pre-releases</h2>{{if .Unstable}}{{template "versionTable" .Unstable}}{{else}}<p class="muted">No pre-releases available.</p>{{end}}</div>
+  <div class="card"><h2>Unstable</h2>{{if .Unstable}}{{template "versionTable" .Unstable}}{{else}}<p class="muted">No unstable builds available.</p>{{end}}</div>
+  <div class="card"><h2>Pre-releases</h2>{{if .PreReleases}}{{template "versionTable" .PreReleases}}{{else}}<p class="muted">No pre-releases available.</p>{{end}}</div>
 </div>
 <p class="hint">Downloads are verified against the MD5 published by the official feed and extracted into <code>/data/binaries/&lt;version&gt;</code>.</p>
 {{template "foot" .}}
