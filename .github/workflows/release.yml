@@ -18,6 +18,7 @@ env:
 jobs:
   release:
     name: Publish container and release assets
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -69,7 +70,8 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Create GitHub release
+      - name: Create GitHub Release (on tag pushes)
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
