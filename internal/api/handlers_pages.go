@@ -101,6 +101,8 @@ func (a *App) pageInstance(w http.ResponseWriter, r *http.Request) {
 	a.render(w, r, "instance.html", data)
 }
 
+
+
 func (a *App) pageVersions(w http.ResponseWriter, r *http.Request) {
 	data := a.basePage(r, "Version Manager")
 	stable, errS := a.versions(r.Context(), "stable")
@@ -111,8 +113,19 @@ func (a *App) pageVersions(w http.ResponseWriter, r *http.Request) {
 	if unstable == nil {
 		unstable = []binaries.Release{}
 	}
+	// Categorize unstable: pre-releases vs other unstable (RC, etc.)
+	preReleases := make([]binaries.Release, 0, len(unstable))
+	otherUnstable := make([]binaries.Release, 0, len(unstable))
+	for _, rel := range unstable {
+		if isPreRelease(rel.Version) {
+			preReleases = append(preReleases, rel)
+		} else {
+			otherUnstable = append(otherUnstable, rel)
+		}
+	}
 	data["Stable"] = stable
-	data["Unstable"] = unstable
+	data["Unstable"] = otherUnstable
+	data["PreReleases"] = preReleases
 	data["Cached"] = a.Binaries.Cached()
 	data["Latest"] = ""
 	_ = sortedVersions(stable)
