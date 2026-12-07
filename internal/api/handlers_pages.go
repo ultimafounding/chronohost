@@ -101,8 +101,6 @@ func (a *App) pageInstance(w http.ResponseWriter, r *http.Request) {
 	a.render(w, r, "instance.html", data)
 }
 
-
-
 func (a *App) pageVersions(w http.ResponseWriter, r *http.Request) {
 	data := a.basePage(r, "Version Manager")
 	stable, errS := a.versions(r.Context(), "stable")
