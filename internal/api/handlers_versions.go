@@ -49,16 +49,6 @@ func (a *App) versions(ctx context.Context, channel string) ([]binaries.Release,
 	return rels, nil
 }
 
-// isPreRelease reports whether a version string is a pre-release (contains "-pre.").
-func isPreRelease(version string) bool {
-	return strings.Contains(version, "-pre.")
-}
-
-// isReleaseCandidate reports whether a version string is a release candidate (contains "-rc.").
-func isReleaseCandidate(version string) bool {
-	return strings.Contains(version, "-rc.")
-}
-
 func (a *App) apiVersions(w http.ResponseWriter, r *http.Request) {
 	if a.require(w, r, store.RoleViewer) == nil {
 		return
@@ -74,22 +64,11 @@ func (a *App) apiVersions(w http.ResponseWriter, r *http.Request) {
 	for i := range stable {
 		stable[i].Latest = stable[i].Version == latest
 	}
-	// Categorize unstable releases: pre-releases vs other unstable (RC, etc.)
-	preReleases := make([]binaries.Release, 0, len(unstable))
-	otherUnstable := make([]binaries.Release, 0, len(unstable))
-	for _, rel := range unstable {
-		if isPreRelease(rel.Version) {
-			preReleases = append(preReleases, rel)
-		} else {
-			otherUnstable = append(otherUnstable, rel)
-		}
-	}
 	a.json(w, 200, map[string]any{
-		"stable":      stable,
-		"unstable":    otherUnstable,
-		"preReleases": preReleases,
-		"cached":      cached,
-		"latest":      latest,
+		"stable":   stable,
+		"unstable": unstable,
+		"cached":   cached,
+		"latest":   latest,
 		"errors": map[string]string{
 			"stable": errString(errStable), "unstable": errString(errUnstable), "latest": errString(errLatest),
 		},
