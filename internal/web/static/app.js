@@ -118,6 +118,7 @@ document.addEventListener('click', (ev) => {
       await CH.api(el.dataset.method || 'POST', url, body);
       CH.toast(el.dataset.success || 'Done', 'success');
       if (el.dataset.reload === 'true') CH.reload();
+      else if (el.dataset.redirect) setTimeout(() => { location.href = el.dataset.redirect; }, 600);
     } catch (err) {
       CH.toast(err.message, 'error');
       el.disabled = false;
